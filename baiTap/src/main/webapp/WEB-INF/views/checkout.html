@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Thanh toán</title></head>
+<body style="font-family:Arial;padding:20px;background:#f8f8f8">
+<div style="background:#fff;padding:16px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
+    <h2>Thanh toán</h2>
+    <div th:if="${items.size() == 0}">
+        <p>Giỏ hàng trống. <a href="/shop">Quay lại</a></p>
+    </div>
+
+    <div th:if="${items.size() > 0}">
+        <p>Tổng tiền: <strong th:text="${#numbers.formatDecimal(cartTotal,0,'COMMA')} + ' đ'">0 đ</strong></p>
+        <form th:action="@{/checkout/confirm}" method="post">
+            <button type="submit" style="padding:10px 14px;background:#28a745;color:#fff;border:none;border-radius:6px">Xác nhận (demo)</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

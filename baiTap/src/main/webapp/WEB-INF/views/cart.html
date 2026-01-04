@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Giỏ hàng</title>
+    <style>
+        body{font-family:Arial;background:#f8f8f8;padding:20px}
+        .box{background:#fff;padding:16px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+        .item{display:flex;gap:16px;padding:12px;border-bottom:1px solid #eee;align-items:center}
+        .thumb{width:110px}
+        .thumb img{width:100%;height:90px;object-fit:cover}
+        .meta{flex:1}
+        .price{color:#d9534f}
+        .actions{width:280px;text-align:right}
+        .btn{padding:8px 10px;border-radius:4px;text-decoration:none;color:#fff;background:#007bff}
+        .remove{background:#dc3545;padding:6px 8px;border:none;color:#fff;border-radius:4px}
+        select.qty{padding:6px 8px;border-radius:4px}
+        .total{font-weight:bold;text-align:right;padding:12px 0}
+    </style>
+</head>
+<body>
+<h1>GIỎ HÀNG</h1>
+<div class="box">
+    <div th:if="${items.size() == 0}">
+        <p>Giỏ hàng trống. <a href="/shop">Quay lại mua hàng</a></p>
+    </div>
+
+    <div th:each="entry : ${items.entrySet()}">
+        <div class="item">
+            <div class="thumb">
+                <img th:src="@{'/images/product-' + ${entry.key.id} + '.jpg'}" onerror="this.src='/images/default.jpg'"/>
+            </div>
+            <div class="meta">
+                <h3 th:text="${entry.key.name}">Sản phẩm</h3>
+                <p>Mã SP: <span th:text="${entry.key.id}">1</span></p>
+                <p class="price">Đơn giá: <span th:text="${#numbers.formatDecimal(entry.key.price,0,'COMMA')} + ' đ'">100.000 đ</span></p>
+            </div>
+            <div class="actions">
+                <form th:action="@{/cart/update}" method="post" style="display:inline-block">
+                    <input type="hidden" name="productId" th:value="${entry.key.id}"/>
+                    <select name="quantity" class="qty">
+                        <option th:each="i : ${#numbers.sequence(1,20)}" th:value="${i}" th:text="${i}" th:selected="${i == entry.value}">1</option>
+                    </select>
+                    <button type="submit" class="btn">Cập nhật</button>
+                </form>
+
+                <form th:action="@{/cart/remove}" method="post" style="display:inline-block;margin-left:8px">
+                    <input type="hidden" name="productId" th:value="${entry.key.id}"/>
+                    <button type="submit" class="remove">Xóa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="total">
+        Tổng cộng: <span th:text="${#numbers.formatDecimal(cartTotal,0,'COMMA')} + ' đ'">0 đ</span>
+    </div>
+
+    <div style="text-align:right;margin-top:12px">
+        <a href="/shop" class="btn" style="background:#6c757d">Tiếp tục mua hàng</a>
+        <a th:href="@{/checkout}" class="btn" style="background:#28a745;margin-left:8px">Thanh toán</a>
+    </div>
+</div>
+</body>
+</html>

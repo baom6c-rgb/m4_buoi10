@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>DANH SÁCH SẢN PHẨM</title>
+    <style>
+        body{font-family:Arial;background:#f8f8f8;padding:20px}
+        h1{color:#c0392b}
+        .grid{display:flex;gap:18px;flex-wrap:wrap}
+        .card{width:220px;background:#fff;border:1px solid #ddd;padding:10px;border-radius:6px}
+        .card img{width:100%;height:180px;object-fit:cover;border-radius:4px}
+        .title{text-align:center;font-weight:bold;margin-top:8px}
+        .price{text-align:center;color:#e74c3c;font-weight:bold;margin-top:6px}
+        .actions{display:flex;justify-content:center;gap:10px;margin-top:12px}
+        .btn{padding:8px 12px;color:#fff;text-decoration:none;border-radius:5px}
+        .btn-detail{background:#2980b9}
+        .btn-buy{background:#e67e22;border:none;cursor:pointer}
+        input[type=number]{width:60px;padding:4px}
+    </style>
+</head>
+<body>
+
+<h1>DANH SÁCH SẢN PHẨM</h1>
+
+<div class="grid">
+    <div class="card" th:each="p : ${products}">
+        <img th:src="@{'/images/product-' + ${p.id} + '.jpg'}">
+
+        <div class="title" th:text="${p.name}"></div>
+        <div class="price" th:text="${#numbers.formatDecimal(p.price, 0, 'POINT')} + ' đ'"></div>
+
+        <div class="actions">
+            <a th:href="@{/product/{id}(id=${p.id})}" class="btn btn-detail">Chi tiết</a>
+
+            <form th:action="@{/add-to-cart}" method="post">
+                <input type="hidden" name="productId" th:value="${p.id}">
+                <input type="number" name="quantity" value="1" min="1">
+                <button class="btn btn-buy">Mua</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

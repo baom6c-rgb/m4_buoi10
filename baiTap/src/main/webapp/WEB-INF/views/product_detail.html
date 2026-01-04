@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.name}"></title>
+    <style>
+        body{font-family:Arial;background:#f8f8f8;padding:20px}
+        .wrap{display:flex;gap:30px}
+        .box{background:#fff;padding:20px;border-radius:6px}
+        .img img{width:320px;height:320px;object-fit:cover;border-radius:6px}
+        .price{color:#e74c3c;font-size:22px;margin-top:12px}
+        input[type=number]{width:80px;padding:6px}
+        .btn{padding:10px 16px;background:#e67e22;color:#fff;border:none;border-radius:6px}
+        .link-cart{background:#2980b9;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none}
+    </style>
+</head>
+<body>
+
+<a href="/shop">← Quay lại</a>
+
+<div class="wrap">
+    <div class="img box">
+        <img th:src="@{'/images/product-' + ${product.id} + '.jpg'}">
+    </div>
+
+    <div class="info box">
+        <h2 th:text="${product.name}"></h2>
+        <div class="price" th:text="${#numbers.formatDecimal(product.price,0,'POINT')} + ' đ'"></div>
+        <p th:text="${product.description}"></p>
+
+        <form th:action="@{/add-to-cart}" method="post">
+            <input type="hidden" name="productId" th:value="${product.id}">
+            Số lượng:
+            <input type="number" name="quantity" value="1" min="1">
+
+            <div style="margin-top:15px">
+                <button class="btn">MUA NGAY</button>
+                <a href="/shopping-cart" class="link-cart">Giỏ hàng</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
